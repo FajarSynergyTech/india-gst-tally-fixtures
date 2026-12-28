@@ -1,0 +1,14 @@
+{
+  "name": "@fajarsynergytech/india-gst-tally-fixtures",
+  "version": "1.0.0",
+  "description": "Balanced Indian GST, HSN/SAC invoice, credit note, and Tally/Zoho Books import validation fixtures with exact integer-paisa double-entry checks.",
+  "type": "module",
+  "license": "MIT",
+  "main": "./src/validate.mjs",
+  "scripts": {
+    "test": "node --test test/fixtures.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

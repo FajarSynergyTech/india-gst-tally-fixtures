@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "description": "Sample balanced Indian GST/HSN/SAC invoices, credit note, and double-entry journal fixtures (all monetary values stored as integer paisa).",
+  "documents": [
+    {
+      "id": "INV-2026-0001",
+      "kind": "TAX_INVOICE",
+      "bucket": "B2CS",
+      "date": "2026-12-01",
+      "placeOfSupplyStateCode": "29",
+      "supplierStateCode": "29",
+      "currency": "INR",
+      "lines": [
+        {
+          "description": "Monthly studio membership (SAC 999311)",
+          "sacOrHsn": "999311",
+          "quantity": 1,
+          "taxablePaisa": 300000,
+          "gstRateBps": 1800,
+          "cgstPaisa": 27000,
+          "sgstPaisa": 27000,
+          "igstPaisa": 0
+        }
+      ],
+      "totals": {
+        "taxablePaisa": 300000,
+        "cgstPaisa": 27000,
+        "sgstPaisa": 27000,
+        "igstPaisa": 0,
+        "totalPaisa": 354000
+      },
+      "journalEntries": [
+        { "account": "1100-ACCOUNTS-RECEIVABLE", "debitPaisa": 354000, "creditPaisa": 0 },
+        { "account": "4000-SERVICE-REVENUE", "debitPaisa": 0, "creditPaisa": 300000 },
+        { "account": "2210-OUTPUT-CGST", "debitPaisa": 0, "creditPaisa": 27000 },
+        { "account": "2220-OUTPUT-SGST", "debitPaisa": 0, "creditPaisa": 27000 }
+      ]
+    },
+    {
+      "id": "INV-2026-0002",
+      "kind": "TAX_INVOICE",
+      "bucket": "B2B",
+      "date": "2026-12-05",
+      "placeOfSupplyStateCode": "27",
+      "supplierStateCode": "29",
+      "currency": "INR",
+      "lines": [
+        {
+          "description": "Corporate workshop cohort (SAC 999293)",
+          "sacOrHsn": "999293",
+          "quantity": 1,
+          "taxablePaisa": 1000000,
+          "gstRateBps": 1800,
+          "cgstPaisa": 0,
+          "sgstPaisa": 0,
+          "igstPaisa": 180000
+        },
+        {
+          "description": "Training workbook pack (HSN 4901)",
+          "sacOrHsn": "4901",
+          "quantity": 5,
+          "taxablePaisa": 250000,
+          "gstRateBps": 0,
+          "cgstPaisa": 0,
+          "sgstPaisa": 0,
+          "igstPaisa": 0
+        }
+      ],
+      "totals": {
+        "taxablePaisa": 1250000,
+        "cgstPaisa": 0,
+        "sgstPaisa": 0,
+        "igstPaisa": 180000,
+        "totalPaisa": 1430000
+      },
+      "journalEntries": [
+        { "account": "1100-ACCOUNTS-RECEIVABLE", "debitPaisa": 1430000, "creditPaisa": 0 },
+        { "account": "4000-SERVICE-REVENUE", "debitPaisa": 0, "creditPaisa": 1000000 },
+        { "account": "4010-EXEMPT-GOODS-REVENUE", "debitPaisa": 0, "creditPaisa": 250000 },
+        { "account": "2230-OUTPUT-IGST", "debitPaisa": 0, "creditPaisa": 180000 }
+      ]
+    },
+    {
+      "id": "CN-2026-0001",
+      "kind": "CREDIT_NOTE",
+      "bucket": "CDNR",
+      "originalInvoiceId": "INV-2026-0001",
+      "date": "2026-12-12",
+      "placeOfSupplyStateCode": "29",
+      "supplierStateCode": "29",
+      "currency": "INR",
+      "lines": [
+        {
+          "description": "Partial fee reversal (SAC 999311)",
+          "sacOrHsn": "999311",
+          "quantity": 1,
+          "taxablePaisa": 100000,
+          "gstRateBps": 1800,
+          "cgstPaisa": 9000,
+          "sgstPaisa": 9000,
+          "igstPaisa": 0
+        }
+      ],
+      "totals": {
+        "taxablePaisa": 100000,
+        "cgstPaisa": 9000,
+        "sgstPaisa": 9000,
+        "igstPaisa": 0,
+        "totalPaisa": 118000
+      },
+      "journalEntries": [
+        { "account": "4090-SALES-RETURNS", "debitPaisa": 100000, "creditPaisa": 0 },
+        { "account": "2210-OUTPUT-CGST", "debitPaisa": 9000, "creditPaisa": 0 },
+        { "account": "2220-OUTPUT-SGST", "debitPaisa": 9000, "creditPaisa": 0 },
+        { "account": "1100-ACCOUNTS-RECEIVABLE", "debitPaisa": 0, "creditPaisa": 118000 }
+      ]
+    }
+  ]
+}
